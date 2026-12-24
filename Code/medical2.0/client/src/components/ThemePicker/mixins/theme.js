@@ -62,7 +62,8 @@ export default function () {
 
         if (!this.chalk) {
           // const url = `https://unpkg.zhimg.com/element-ui@${version}/lib/theme-chalk/index.css`
-          const url = 'public/lib/element/theme-chalk@2.15.6.css'
+          // public 目录内容在站点根路径下发，路径不能带 public 前缀（带前缀会 404 导致换肤提示永远不关闭）
+          const url = 'lib/element/theme-chalk@2.15.6.css'
           await this.getCSSString(url, 'chalk')
         }
 
@@ -96,8 +97,11 @@ export default function () {
         return new Promise(resolve => {
           const xhr = new XMLHttpRequest()
           xhr.onreadystatechange = () => {
-            if (xhr.readyState === 4 && xhr.status === 200) {
-              this[variable] = xhr.responseText.replace(/@font-face{[^}]+}/, '')
+            // 无论成功失败都要 resolve，否则换肤提示框（duration:0）会永远挂屏
+            if (xhr.readyState === 4) {
+              if (xhr.status === 200) {
+                this[variable] = xhr.responseText.replace(/@font-face{[^}]+}/, '')
+              }
               resolve()
             }
           }

@@ -33247,7 +33247,7 @@ CREATE TABLE `sys_seting`  (
 -- ----------------------------
 -- Records of sys_seting
 -- ----------------------------
-INSERT INTO `sys_seting` VALUES (613672228698857510, '新致云诊所', '新致云诊所', 'rgb(244, 244, 244)', 'simple-center', 1, 2, 3, 4, 5, 6, NULL, '系统管理员(system)', '2021-09-09 10:51:40', '超级管理员(super)', '2025-07-02 17:22:22', '0');
+INSERT INTO `sys_seting` VALUES (613672228698857510, '云诊所', '云诊所', 'rgb(244, 244, 244)', 'simple-center', 1, 2, 3, 4, 5, 6, NULL, '系统管理员(system)', '2021-09-09 10:51:40', '超级管理员(super)', '2025-07-02 17:22:22', '0');
 
 -- ----------------------------
 -- Table structure for sys_squence
